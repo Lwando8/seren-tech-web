@@ -31,8 +31,8 @@ export default function BusinessTermsPage() {
       <p>Seren Nudge uses a single transaction fee model:</p>
       <ul>
         <li>
-          <strong>Free Trial:</strong> Complimentary trial — 250 QR scans, 50 menu orders, full
-          platform access, up to 30 days (whichever limit is reached first)
+          <strong>Free Trial:</strong> 30 days or 250 orders, whichever comes first. No fee during
+          the trial.
         </li>
         <li>
           <strong>Transaction fee:</strong> 7.5% per completed order after the Free Trial. There

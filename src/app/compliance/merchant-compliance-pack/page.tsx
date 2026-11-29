@@ -135,15 +135,9 @@ export default function MerchantCompliancePackPage() {
       <p>
         <strong>Free Trial:</strong>
         <br />
-        Complimentary for new businesses
+        30 days or 250 orders, whichever comes first
         <br />
-        250 QR scans
-        <br />
-        50 menu orders
-        <br />
-        Full platform access
-        <br />
-        Up to 30 days (whichever limit is reached first)
+        No fee during the trial
       </p>
       <p>
         <strong>Platform fee (businesses and event vendors):</strong>

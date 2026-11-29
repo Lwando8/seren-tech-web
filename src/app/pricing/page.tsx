@@ -58,21 +58,12 @@ export default function PricingPage() {
           How the Free Trial Works
         </h2>
         <p className="mt-4 leading-relaxed text-muted">
-          Every new business receives a complimentary Seren Nudge Free Trial.
+          Every new business receives a complimentary Seren Nudge Free Trial for{" "}
+          {trialLimits.days} days or {trialLimits.orders} orders, whichever comes first.
         </p>
-        <p className="mt-4 font-medium text-charcoal">The trial includes:</p>
-        <ul className="mt-3 space-y-2 text-muted">
-          <li>• {trialLimits.qrScans} QR scans</li>
-          <li>• {trialLimits.menuOrders} menu orders</li>
-          <li>• Full platform access</li>
-          <li>• Up to {trialLimits.days} days</li>
-        </ul>
-        <p className="mt-6 leading-relaxed text-muted">
-          The trial ends when any one of these limits is reached.
-        </p>
-        <p className="mt-3 leading-relaxed text-muted">
-          After the trial, ordering continues at 7.5% per completed order. There is nothing to
-          upgrade to — no Starter or Pro plans.
+        <p className="mt-4 leading-relaxed text-muted">
+          There is no fee during the trial. After the trial, ordering continues at 7.5% per
+          completed order. There is nothing to upgrade to — no Starter or Pro plans.
         </p>
       </section>
 
