@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PaymentFlowPage() {
   return (
-    <LegalPageLayout title="How Payments Work on Seren Nudge" lastUpdated="July 2026">
+    <LegalPageLayout title="How Payments Work on Seren Nudge" lastUpdated="November 2026">
       <p>
         <strong>Seren Nudge is not a payment processor.</strong>
       </p>
@@ -72,8 +72,8 @@ export default function PaymentFlowPage() {
         through the business&apos;s chosen payment provider (such as Yoco or Paystack).
       </p>
       <p>
-        Seren Tech earns revenue from subscription fees charged to businesses and transaction fees
-        charged to event vendors — not from customer payments.
+        Seren Tech earns revenue from a 7.5% platform fee on completed orders charged to
+        businesses and event vendors — not from retaining customer payments beyond that fee.
       </p>
 
       <h2>Contact</h2>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function EventVendorTermsPage() {
   return (
-    <LegalPageLayout title="Seren Nudge Event Vendor Terms" lastUpdated="July 2026">
+    <LegalPageLayout title="Seren Nudge Event Vendor Terms" lastUpdated="November 2026">
       <p>
         These Event Vendor Terms govern the use of Seren Nudge by vendors operating at events,
         festivals, markets, and similar temporary venues.
@@ -26,20 +26,16 @@ export default function EventVendorTermsPage() {
       </p>
 
       <h2>2. Event Vendor Pricing</h2>
-      <p>Event vendors are charged on a per-completed-order basis:</p>
-      <ul>
-        <li>
-          <strong>First event:</strong> R2.50 per completed order
-        </li>
-        <li>
-          <strong>Future events:</strong> R3.50 per completed order
-        </li>
-      </ul>
+      <p>
+        Event vendors pay the same transaction fee as other businesses:{" "}
+        <strong>7.5% per completed order</strong>. There is no monthly subscription and no
+        flat per-order fee.
+      </p>
       <p>
         <strong>Only completed orders are billed.</strong> Cancelled, failed, draft, and abandoned
-        orders are not charged.
+        orders are not charged. Payment provider fees charged by processors such as Paystack are
+        separate and borne by the vendor where applicable.
       </p>
-      <p>No subscription is required for event vendors.</p>
 
       <h2>3. What Counts as a Completed Order</h2>
       <p>

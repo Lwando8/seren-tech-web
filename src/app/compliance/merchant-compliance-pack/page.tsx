@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function MerchantCompliancePackPage() {
   return (
-    <LegalPageLayout title="Seren Tech Merchant Compliance Pack" lastUpdated="July 2026">
+    <LegalPageLayout title="Seren Tech Merchant Compliance Pack" lastUpdated="November 2026">
       <p className="text-base font-medium text-charcoal">
         Prepared for payment providers, banks, financial institutions and enterprise partners.
       </p>
@@ -27,8 +27,8 @@ export default function MerchantCompliancePackPage() {
         <br />
         <strong>Industry:</strong> Software as a Service
         <br />
-        <strong>Business Model:</strong> Subscription software and transaction-based services for
-        hospitality, food service and event vendors.
+        <strong>Business Model:</strong> Transaction-fee software services for hospitality, food
+        service and event vendors (7.5% per completed order; no monthly subscription plans).
       </p>
 
       <h2>What is Seren Nudge?</h2>
@@ -77,8 +77,7 @@ export default function MerchantCompliancePackPage() {
       </p>
       <p>Seren Tech earns revenue from:</p>
       <ul>
-        <li>Subscription fees charged to businesses</li>
-        <li>Transaction fees charged to event vendors</li>
+        <li>A platform transaction fee of 7.5% per completed order charged to businesses and event vendors</li>
       </ul>
 
       <h2>Merchant Onboarding</h2>
@@ -147,33 +146,15 @@ export default function MerchantCompliancePackPage() {
         Up to 30 days (whichever limit is reached first)
       </p>
       <p>
-        <strong>Starter:</strong>
+        <strong>Platform fee (businesses and event vendors):</strong>
         <br />
-        R599/month
+        7.5% per completed order
         <br />
-        3,500 QR scans/month
-        <br />
-        750 menu orders/month
-      </p>
-      <p>
-        <strong>Pro:</strong>
-        <br />
-        R1,499/month
-        <br />
-        7,500 QR scans/month
-        <br />
-        2,000 menu orders/month
-      </p>
-      <p>
-        <strong>Event Vendors:</strong>
-        <br />
-        First event: R2.50 per completed order
-        <br />
-        Future events: R3.50 per completed order
-        <br />
-        No subscription required
+        No monthly subscription plans
         <br />
         <strong>Only completed orders are billed</strong>
+        <br />
+        Payment provider fees (such as Paystack) are separate
       </p>
 
       <h2>Compliance Documents</h2>

@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
   return (
-    <LegalPageLayout title="Seren Nudge Terms of Service" lastUpdated="July 2026">
+    <LegalPageLayout title="Seren Nudge Terms of Service" lastUpdated="November 2026">
       <p>
         These Terms of Service govern the use of Seren Nudge by all users — including businesses,
         event vendors, and customers.
@@ -54,18 +54,16 @@ export default function TermsOfServicePage() {
 
       <h2>5. Payment and Billing</h2>
       <p>
-        <strong>Business Subscriptions:</strong> Subscription fees are charged monthly in advance.
-        Businesses are responsible for maintaining valid payment information.
-      </p>
-      <p>
-        <strong>Event Vendor Billing:</strong> Event vendors are charged per completed order. Only
-        completed orders are billed — cancelled, failed, draft, and abandoned orders are not
-        charged.
+        <strong>Platform fee:</strong> Businesses and event vendors pay 7.5% per completed order.
+        There are no monthly subscription plans. Only completed orders are billed — cancelled,
+        failed, draft, and abandoned orders are not charged. Payment provider fees charged by
+        processors such as Paystack are separate.
       </p>
       <p>
         <strong>Customer Payments:</strong> Customer payments are made directly to the business or
-        vendor using the payment method configured by that business. Seren Tech does not process
-        payments or take custody of customer funds.
+        vendor using the payment method configured by that business. Seren Tech does not take
+        custody of customer funds outside of platform fee collection arranged through supported
+        payment providers.
       </p>
 
       <h2>6. Data and Privacy</h2>
@@ -117,8 +115,8 @@ export default function TermsOfServicePage() {
         engage in prohibited activities, or for any other reason at our discretion.
       </p>
       <p>
-        Users may terminate their account at any time. Businesses may cancel subscriptions with no
-        refunds for partial months.
+        Users may terminate their account at any time. Fees already earned on completed orders
+        remain payable.
       </p>
 
       <h2>13. Changes to Terms</h2>
