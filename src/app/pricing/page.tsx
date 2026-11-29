@@ -1,22 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EventVendorPricingCard, PricingCard } from "@/components/ui/PricingCard";
-import {
-  eventVendorPricing,
-  pricingFaq,
-  subscriptionPlans,
-  trialLimits,
-} from "@/lib/pricing";
+import { TransactionFeeCard } from "@/components/ui/PricingCard";
+import { pricingFaq, transactionFee, trialLimits } from "@/lib/pricing";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Seren Nudge pricing — complimentary Free Trial, Starter and Pro subscriptions, and event vendor pay-as-you-go rates.",
+    "Seren Nudge pricing — complimentary Free Trial, then 7.5% per completed order. No monthly subscription plans.",
   openGraph: {
     title: `Pricing | ${siteConfig.name}`,
     description:
-      "Try Seren Nudge free, then choose Starter, Pro, or event vendor pricing that fits your business.",
+      "Try Seren Nudge free, then pay 7.5% per completed order. No Starter or Pro plans.",
   },
 };
 
@@ -31,47 +26,24 @@ export default function PricingPage() {
           Simple, transparent pricing
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-muted">
-          Start with a complimentary Free Trial, then choose the plan that fits your business — or
-          pay per order at events.
+          Start with a complimentary Free Trial. After that, your current fee is 7.5% per
+          completed order — no monthly plans.
         </p>
       </header>
 
-      <section aria-labelledby="subscriptions-heading">
-        <h2 id="subscriptions-heading" className="sr-only">
-          Business subscriptions
+      <section aria-labelledby="fee-heading" className="max-w-2xl">
+        <h2 id="fee-heading" className="sr-only">
+          Transaction fee
         </h2>
-        <div className="grid items-stretch gap-6 lg:grid-cols-3 lg:gap-8">
-          {subscriptionPlans.map((plan) => (
-            <PricingCard
-              key={plan.id}
-              name={plan.name}
-              subtitle={plan.subtitle}
-              price={plan.price}
-              priceSuffix={plan.priceSuffix}
-              description={plan.description}
-              features={plan.features}
-              trialEndsNote={"trialEndsNote" in plan ? plan.trialEndsNote : undefined}
-              cta={plan.cta}
-              ctaNote={plan.ctaNote}
-              highlighted={plan.highlighted}
-              badge={plan.badge}
-            />
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-10 lg:mt-12" aria-labelledby="event-vendors-heading">
-        <h2 id="event-vendors-heading" className="sr-only">
-          Event vendor pricing
-        </h2>
-        <EventVendorPricingCard
-          title={eventVendorPricing.title}
-          subtitle={eventVendorPricing.subtitle}
-          description={eventVendorPricing.description}
-          firstEvent={eventVendorPricing.firstEvent}
-          futureEvents={eventVendorPricing.futureEvents}
-          billingNote={eventVendorPricing.billingNote}
-          cta={eventVendorPricing.cta}
+        <TransactionFeeCard
+          rateLabel={transactionFee.rateLabel}
+          unit={transactionFee.unit}
+          headline={transactionFee.headline}
+          description={transactionFee.description}
+          features={transactionFee.features}
+          billingNote={transactionFee.billingNote}
+          cta={transactionFee.cta}
+          ctaNote={transactionFee.ctaNote}
         />
       </section>
 
@@ -86,20 +58,12 @@ export default function PricingPage() {
           How the Free Trial Works
         </h2>
         <p className="mt-4 leading-relaxed text-muted">
-          Every new business receives a complimentary Seren Nudge Free Trial.
+          Every new business receives a complimentary Seren Nudge Free Trial for{" "}
+          {trialLimits.days} days or {trialLimits.orders} orders, whichever comes first.
         </p>
-        <p className="mt-4 font-medium text-charcoal">The trial includes:</p>
-        <ul className="mt-3 space-y-2 text-muted">
-          <li>• {trialLimits.qrScans} QR scans</li>
-          <li>• {trialLimits.menuOrders} menu orders</li>
-          <li>• Full platform access</li>
-          <li>• Up to {trialLimits.days} days</li>
-        </ul>
-        <p className="mt-6 leading-relaxed text-muted">
-          The trial ends when any one of these limits is reached.
-        </p>
-        <p className="mt-3 leading-relaxed text-muted">
-          Upgrade at any time to continue accepting customer orders.
+        <p className="mt-4 leading-relaxed text-muted">
+          There is no fee during the trial. After the trial, ordering continues at 7.5% per
+          completed order. There is nothing to upgrade to — no Starter or Pro plans.
         </p>
       </section>
 
@@ -125,8 +89,7 @@ export default function PricingPage() {
           Ready to try Seren Nudge?
         </h2>
         <p className="mx-auto mt-3 max-w-lg text-muted">
-          Start your complimentary Free Trial or speak to Seren Tech about the right plan for your
-          business.
+          Start your complimentary Free Trial, then continue at 7.5% per completed order.
         </p>
         <Link
           href="/contact"

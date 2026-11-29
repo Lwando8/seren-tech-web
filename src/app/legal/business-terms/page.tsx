@@ -13,10 +13,10 @@ export const metadata: Metadata = {
 
 export default function BusinessTermsPage() {
   return (
-    <LegalPageLayout title="Seren Nudge Business Terms" lastUpdated="July 2026">
+    <LegalPageLayout title="Seren Nudge Business Terms" lastUpdated="November 2026">
       <p>
         These Business Terms govern the use of Seren Nudge by restaurants, cafés, and other
-        hospitality businesses subscribing to the service.
+        hospitality businesses using the service.
       </p>
 
       <h2>1. Service Description</h2>
@@ -27,24 +27,23 @@ export default function BusinessTermsPage() {
         applications.
       </p>
 
-      <h2>2. Subscription Plans</h2>
-      <p>Seren Nudge offers the following plans:</p>
+      <h2>2. Pricing</h2>
+      <p>Seren Nudge uses a single transaction fee model:</p>
       <ul>
         <li>
-          <strong>Free Trial:</strong> Complimentary trial — 250 QR scans, 50 menu orders, full
-          platform access, up to 30 days (whichever limit is reached first)
+          <strong>Free Trial:</strong> 30 days or 250 orders, whichever comes first. No fee during
+          the trial.
         </li>
         <li>
-          <strong>Starter:</strong> R599/month — 3,500 QR scans/month, 750 menu orders/month
-        </li>
-        <li>
-          <strong>Pro:</strong> R1,499/month — 7,500 QR scans/month, 2,000 menu orders/month
+          <strong>Transaction fee:</strong> 7.5% per completed order after the Free Trial. There
+          are no monthly subscription plans (including no Starter or Pro plans).
         </li>
       </ul>
       <p>
-        After the Free Trial ends, businesses must choose a paid subscription to continue accepting
-        customer orders. Pricing is subject to change with notice. Businesses will be notified
-        before any price increases take effect.
+        <strong>Only completed orders are billed.</strong> Cancelled, failed, draft, and abandoned
+        orders are not charged. Payment provider fees charged by processors such as Paystack are
+        separate and borne by the business where applicable. Pricing is subject to change with
+        notice. Businesses will be notified before any fee increases take effect.
       </p>
 
       <h2>3. Payment Processing</h2>
@@ -75,8 +74,8 @@ export default function BusinessTermsPage() {
         Terms, the Acceptable Use Policy, or engage in fraudulent or unlawful activity.
       </p>
       <p>
-        Businesses may cancel their subscription at any time. No refunds are provided for partial
-        months.
+        Businesses may stop using Seren Nudge at any time. Fees already earned on completed orders
+        remain payable.
       </p>
 
       <h2>6. Data and Privacy</h2>
@@ -97,7 +96,7 @@ export default function BusinessTermsPage() {
       <p>
         To the fullest extent permitted by law, Seren Tech is not liable for loss of business,
         revenue, profits, or indirect damages arising from the use of Seren Nudge. Our total
-        liability is limited to the subscription fees paid by the business in the preceding twelve
+        liability is limited to the transaction fees paid by the business in the preceding twelve
         months.
       </p>
 

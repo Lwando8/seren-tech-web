@@ -1,89 +1,47 @@
 export const trialLimits = {
-  qrScans: 250,
-  menuOrders: 50,
+  orders: 250,
   days: 30,
 } as const;
 
-export const subscriptionPlans = [
-  {
-    id: "trial",
-    name: "Start Free",
-    subtitle: "Complimentary Free Trial",
-    price: null,
-    priceSuffix: null,
-    description: "Perfect for evaluating Seren Nudge before subscribing.",
-    features: [
-      `${trialLimits.qrScans} QR Scans`,
-      `${trialLimits.menuOrders} Menu Orders`,
-      "Full Platform Access",
-      `${trialLimits.days} Days`,
-    ],
-    trialEndsNote: [
-      `${trialLimits.qrScans} QR scans`,
-      `${trialLimits.menuOrders} menu orders`,
-      `${trialLimits.days} days`,
-    ],
-    cta: "Start Free",
-    ctaNote: "No credit card required.",
-    highlighted: false,
-    badge: null,
-  },
-  {
-    id: "starter",
-    name: "Starter",
-    subtitle: null,
-    price: "R599",
-    priceSuffix: "/month",
-    description: "For growing teams managing customer-facing requests and daily operations.",
-    features: [
-      "3,500 QR Scans",
-      "750 Menu Orders",
-      "WhatsApp Ordering",
-      "QR Ordering",
-      "Ready Notifications",
-      "Collection PIN Verification",
-      "Business Analytics",
-    ],
-    cta: "Choose Starter",
-    ctaNote: null,
-    highlighted: false,
-    badge: null,
-  },
-  {
-    id: "pro",
-    name: "Pro",
-    subtitle: null,
-    price: "R1,499",
-    priceSuffix: "/month",
-    description: "Built for high-volume businesses.",
-    features: [
-      "7,500 QR Scans",
-      "2,000 Menu Orders",
-      "Everything in Starter",
-      "Priority Support",
-      "Future Pro Features",
-    ],
-    cta: "Choose Pro",
-    ctaNote: null,
-    highlighted: true,
-    badge: "Most Popular",
-  },
-] as const;
-
-export const eventVendorPricing = {
-  title: "Event Vendors",
-  subtitle: "No Monthly Subscription",
-  description: "Perfect for festivals, stadiums and temporary vendors.",
-  firstEvent: { amount: "R2.50", label: "First Event" },
-  futureEvents: { amount: "R3.50", label: "Future Events" },
-  billingNote: "Only completed orders are billed.",
+/** Public merchant fee — do not publish church giving rates here. */
+export const transactionFee = {
+  rateLabel: "7.5%",
+  ratePercent: 7.5,
+  unit: "per completed order",
+  headline: "One simple fee",
+  description:
+    "No monthly subscription plans. Businesses and event vendors pay the same rate on completed orders only.",
+  features: [
+    "7.5% per completed order after the Free Trial",
+    "No fee during the Free Trial",
+    "No monthly subscription",
+    "Same rate for businesses and event vendors",
+    "Cancelled, failed, draft, and abandoned orders are not billed",
+    "Payment provider fees (such as Paystack) are separate",
+  ],
+  billingNote: "Only completed orders are billed. Your current fee is 7.5% per completed order.",
   cta: "Get Started",
+  ctaNote: "Start with a complimentary Free Trial — no credit card required.",
 } as const;
 
 export const pricingFaq = [
   {
     question: "Is Seren Nudge free?",
+    answer: `Every new business receives a complimentary Free Trial for ${trialLimits.days} days or ${trialLimits.orders} orders, whichever comes first. There is no fee during the trial. Once the trial ends, you continue on Seren Nudge at 7.5% per completed order — there are no monthly subscription plans.`,
+  },
+  {
+    question: "What is the fee after the Free Trial?",
     answer:
-      "Every new business receives a complimentary Free Trial that includes 250 QR scans, 50 menu orders, full platform access, and up to 30 days. Once the trial ends, businesses choose the subscription that best suits their needs.",
+      "Your current fee is 7.5% per completed order. There are no Starter or Pro plans. Cancelled, failed, draft, and abandoned orders are not billed. Payment provider fees charged by Paystack or other processors are separate.",
+  },
+  {
+    question: "Do event vendors pay a different rate?",
+    answer:
+      "No. Event vendors pay the same 7.5% per completed order. There is no monthly subscription and no per-order flat fee.",
+  },
+  {
+    question: "When is an order billed?",
+    answer:
+      "Only when an order is completed after the Free Trial. During the trial there is no fee. Cancelled, failed, draft, and abandoned orders are not charged.",
   },
 ] as const;
