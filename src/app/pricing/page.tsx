@@ -92,10 +92,10 @@ export default function PricingPage() {
           Start your complimentary Free Trial, then continue at 7.5% per completed order.
         </p>
         <Link
-          href="/contact"
+          href="/seren-nudge/request-access"
           className="mt-6 inline-flex items-center justify-center rounded-full bg-coral px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-coral-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2"
         >
-          Get in touch
+          Get started
         </Link>
       </section>
     </div>

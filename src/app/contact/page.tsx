@@ -21,7 +21,7 @@ export default function ContactPage() {
       <Hero
         eyebrow="Contact"
         title="Let's start a conversation"
-        description="Interested in testing Seren Nudge or speaking to Seren Tech about an operational workflow? Send us a message."
+        description="Interested in Seren Nudge or speaking to Seren Tech about an operational workflow? Send us a message."
       />
 
       <section className="mx-auto max-w-6xl section-pad">
@@ -67,16 +67,16 @@ export default function ContactPage() {
             </div>
 
             <div className="rounded-2xl border border-border bg-background p-6 sm:p-8">
-              <h3 className="font-semibold text-charcoal">Testing Seren Nudge?</h3>
+              <h3 className="font-semibold text-charcoal">Getting started with Seren Nudge?</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                For controlled testing access, use the dedicated request form — we&apos;ll follow
-                up with setup instructions if your environment is a good fit.
+                Merchants download the app and sign up themselves. Use the get-started page for
+                store links, setup steps, and help if you get stuck.
               </p>
               <Link
                 href="/seren-nudge/request-access"
                 className="mt-4 inline-flex text-sm font-semibold text-deep-teal transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal"
               >
-                Request access to Seren Nudge &rarr;
+                Get started with Seren Nudge &rarr;
               </Link>
             </div>
 

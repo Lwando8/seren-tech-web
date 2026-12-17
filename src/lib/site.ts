@@ -37,11 +37,11 @@ export const howWeThink = [
 ] as const;
 
 export const serenNudgeFeatureChips = [
-  "QR access",
+  "Online ordering",
+  "QR scan to order",
   "Order tracking",
   "Ready alerts",
   "Pickup communication",
-  "WhatsApp-assisted updates",
 ] as const;
 
 /** Primary site navigation (header + footer) */

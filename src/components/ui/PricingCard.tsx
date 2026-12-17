@@ -40,7 +40,7 @@ export function TransactionFeeCard({
   billingNote,
   cta,
   ctaNote,
-  href = "/contact",
+  href = "/seren-nudge/request-access",
 }: TransactionFeeCardProps) {
   return (
     <article className="flex h-full flex-col rounded-3xl border border-coral/40 bg-surface p-8 shadow-[0_8px_30px_rgba(28,28,30,0.06)] ring-1 ring-coral/20 sm:p-10">

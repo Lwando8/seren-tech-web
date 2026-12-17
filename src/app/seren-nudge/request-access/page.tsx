@@ -1,29 +1,45 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { SerenNudgeRequestAccessForm } from "@/components/ui/SerenNudgeRequestAccessForm";
+import { SerenNudgeSetupHelpForm } from "@/components/ui/SerenNudgeSetupHelpForm";
 import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Request access to Seren Nudge",
+  title: "Get started with Seren Nudge",
   description:
-    "Request controlled testing access to Seren Nudge. Share your details and receive setup instructions if your test environment is a good fit.",
+    "Download Seren Nudge for merchants, sign up in the app, set up your menu and QR codes, and start taking online orders.",
   openGraph: {
-    title: `Request access to Seren Nudge | ${siteConfig.name}`,
+    title: `Get started with Seren Nudge | ${siteConfig.name}`,
     description:
-      "Request controlled testing access to Seren Nudge for your organisation.",
+      "Self-serve onboarding for merchants — download the app, sign up, and start taking online orders.",
   },
 };
 
-const testingSteps = [
-  "Submit your request using the form below.",
-  "We'll review your details and send you an access email if your test setup is a good fit.",
-  "If you're testing on iPhone, download Apple TestFlight first.",
-  "Open the invite link from the access email and install Seren Nudge through TestFlight.",
-  "Register in the app using your details.",
-  "If the verification email does not appear in your inbox, check your spam or junk folder.",
-];
+const APP_STORE_URL = "https://apps.apple.com/za/app/seren-nudge/id6754396777";
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.serennudj.app";
 
-export default function SerenNudgeRequestAccessPage() {
+const steps = [
+  {
+    title: "Download the merchant app",
+    description: "Get Seren Nudge from the App Store or Google Play on your phone.",
+  },
+  {
+    title: "Sign up in the app",
+    description: "Create your merchant account and complete basic business details.",
+  },
+  {
+    title: "Set up your menu and QR",
+    description: "Add your menu, then share your QR so customers can order online.",
+  },
+  {
+    title: "Start taking online orders",
+    description:
+      "Customers scan your QR, order online, and get notified when their order is ready.",
+  },
+] as const;
+
+export default function SerenNudgeGetStartedPage() {
   return (
     <div className="relative overflow-hidden">
       <div
@@ -34,58 +50,125 @@ export default function SerenNudgeRequestAccessPage() {
       <div className="relative mx-auto max-w-6xl section-pad">
         <header className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-deep-teal">
-            Seren Nudge · Controlled testing
+            Seren Nudge · Merchants
           </p>
           <h1 className="mt-3 text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
-            Request access to Seren Nudge
+            Get started with Seren Nudge
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-muted">
-            Seren Nudge is currently available for controlled testing. Share your details and
-            we&apos;ll follow up with access instructions.
-          </p>
-          <p className="mt-4 leading-relaxed text-muted">
-            Complete the form below so we can understand who you are, where you&apos;ll be testing
-            Seren Nudge, and how best to support your setup.
+            Self-serve for merchants: download the app, sign up, set up your menu and QR codes, and
+            start taking online orders. Customers scan your QR, order online, and get notified when
+            ready.
           </p>
         </header>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-5 lg:gap-10">
+        <section
+          className="mt-10 rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-8"
+          aria-labelledby="download-heading"
+        >
+          <h2 id="download-heading" className="text-lg font-semibold text-charcoal">
+            Download for merchants
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            These store links are for business owners and staff setting up Seren Nudge — not for
+            customers placing orders.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal focus-visible:ring-offset-2"
+            >
+              <Image
+                src="/badges/app-store-badge.svg"
+                alt="Download on the App Store"
+                width={156}
+                height={52}
+                className="h-[52px] w-auto"
+                unoptimized
+              />
+            </a>
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal focus-visible:ring-offset-2"
+            >
+              <Image
+                src="/badges/google-play-badge.png"
+                alt="Get it on Google Play"
+                width={180}
+                height={70}
+                className="h-[70px] w-auto"
+                unoptimized
+              />
+            </a>
+          </div>
+        </section>
+
+        <section className="mt-10" aria-labelledby="steps-heading">
+          <h2 id="steps-heading" className="text-lg font-semibold text-charcoal">
+            How to get started
+          </h2>
+          <ol className="mt-6 grid gap-4 sm:grid-cols-2">
+            {steps.map((step, index) => (
+              <li
+                key={step.title}
+                className="flex gap-4 rounded-2xl border border-border bg-surface p-5 shadow-soft sm:p-6"
+              >
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-soft text-sm font-semibold text-deep-teal"
+                  aria-hidden="true"
+                >
+                  {index + 1}
+                </span>
+                <div>
+                  <h3 className="font-semibold text-charcoal">{step.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section
+          className="mt-10 rounded-2xl border border-dashed border-border bg-background/60 p-6 sm:p-8"
+          aria-labelledby="video-heading"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-light">
+            Placeholder
+          </p>
+          <h2 id="video-heading" className="mt-2 text-lg font-semibold text-charcoal">
+            Onboarding video
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+            A short walkthrough for merchants will appear here. Hosting is not decided yet — no
+            embed in this release.
+          </p>
+          <div
+            className="mt-6 flex aspect-video w-full max-w-3xl items-center justify-center rounded-xl border border-border bg-surface text-sm text-muted-light"
+            role="img"
+            aria-label="Onboarding video placeholder"
+          >
+            Video coming soon
+          </div>
+        </section>
+
+        <div className="mt-14 grid gap-8 lg:grid-cols-5 lg:gap-10">
           <aside className="flex flex-col gap-5 lg:col-span-2">
             <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-8">
-              <h2 className="text-lg font-semibold text-charcoal">How testing access works</h2>
-              <ol className="mt-5 flex flex-col gap-4">
-                {testingSteps.map((step, index) => (
-                  <li key={step} className="flex gap-3 text-sm leading-relaxed text-muted">
-                    <span
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-soft text-xs font-semibold text-deep-teal"
-                      aria-hidden="true"
-                    >
-                      {index + 1}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="mt-6 rounded-xl border border-border bg-background px-4 py-3 text-xs leading-relaxed text-muted-light">
-                Access is currently limited while Seren Nudge is being tested and refined.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-border bg-background p-6 sm:p-8">
-              <h2 className="text-sm font-semibold text-charcoal">Password guidance</h2>
+              <h2 className="text-lg font-semibold text-charcoal">Pricing at a glance</h2>
               <p className="mt-3 text-sm leading-relaxed text-muted">
-                During registration, create a secure password with at least 8 characters. Use a mix
-                of letters and numbers. If the app asks for additional requirements, follow the
-                on-screen password instructions.
+                One simple fee: <span className="font-semibold text-charcoal">7.5%</span> per
+                completed order after the Free Trial. No monthly subscription plans.
               </p>
-            </div>
-
-            <div className="rounded-2xl border border-accent-teal/25 bg-teal-soft/60 p-5 sm:p-6">
-              <h2 className="text-sm font-semibold text-deep-teal">iPhone / TestFlight</h2>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                If you&apos;re testing on iPhone, install Apple TestFlight before opening the invite
-                link from your access email.
-              </p>
+              <Link
+                href="/pricing"
+                className="mt-4 inline-flex text-sm font-semibold text-deep-teal underline-offset-2 hover:underline"
+              >
+                See pricing details &rarr;
+              </Link>
             </div>
 
             <p className="text-sm text-muted">
@@ -101,12 +184,14 @@ export default function SerenNudgeRequestAccessPage() {
 
           <div className="lg:col-span-3">
             <div className="rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-8 lg:p-10">
-              <h2 className="mb-2 text-xl font-semibold text-charcoal">Access request form</h2>
+              <h2 className="mb-2 text-xl font-semibold text-charcoal">
+                Need help getting set up?
+              </h2>
               <p className="mb-8 text-sm leading-relaxed text-muted">
-                We review every request personally. Approved testers receive setup instructions by
-                email.
+                Stuck on signup, menu setup, or QR codes? Send us a note and we&apos;ll help you get
+                going.
               </p>
-              <SerenNudgeRequestAccessForm />
+              <SerenNudgeSetupHelpForm />
             </div>
           </div>
         </div>

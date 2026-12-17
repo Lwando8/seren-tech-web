@@ -29,8 +29,8 @@ export default function AccountDeletionPage() {
         <a href={`mailto:${siteConfig.email}`} className="text-coral hover:underline">
           info@serentech.co.za
         </a>{" "}
-        with the subject line "Account deletion request". You must send the request from the email
-        address associated with your account.
+        with the subject line &ldquo;Account deletion request&rdquo;. You must send the request from
+        the email address associated with your account.
       </p>
 
       <p>Please include the following information in your email:</p>

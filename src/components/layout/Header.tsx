@@ -42,7 +42,7 @@ export function Header() {
             href="/seren-nudge/request-access"
             className="rounded-full bg-deep-teal px-3.5 py-2 text-sm font-semibold text-primary-foreground shadow-soft transition-all duration-200 hover:bg-coral-hover hover:shadow-lift focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal focus-visible:ring-offset-2 sm:px-5 sm:py-2.5"
           >
-            Request access
+            Get started
           </Link>
         </div>
       </div>

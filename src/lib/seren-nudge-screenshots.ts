@@ -29,9 +29,9 @@ export const serenNudgeScreenshots: ProductScreenshot[] = [
     caption: "Simple customer order tracking",
   },
   {
-    src: "/products/seren-nudge/whatsapp-ordering.png",
-    alt: "Seren Nudge WhatsApp ordering flow showing menu and order status messages",
-    caption: "WhatsApp-assisted ordering flow",
+    src: "/products/seren-nudge/customer-orders.png",
+    alt: "Seren Nudge customer orders screen showing order history and status",
+    caption: "Customer order history",
   },
 ];
 

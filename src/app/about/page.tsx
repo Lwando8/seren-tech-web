@@ -93,7 +93,7 @@ export default function AboutPage() {
             >
               Seren Nudge
             </Link>
-            , our current product in testing.
+            , our current product for online ordering via merchant QR.
           </p>
         </div>
       </section>
