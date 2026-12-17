@@ -15,7 +15,8 @@ type MerchantStoreDownloadProps = {
 
 /**
  * Merchant-only store badges.
- * Mobile: tappable badges. Desktop/tablet (md+): scannable QRs with "Scan on your phone".
+ * Mobile: tappable badges. Desktop/tablet (md+): scannable QRs on circular
+ * white backdrops with non-clickable store badge tags (no desktop store links).
  */
 export function MerchantStoreDownload({
   heading = "Download for merchants",
@@ -67,10 +68,11 @@ export function MerchantStoreDownload({
         </a>
       </div>
 
-      {/* Desktop / tablet (md+): scannable QRs */}
-      <div className="mt-6 hidden gap-8 md:flex md:flex-wrap">
-        <div className="flex flex-col items-center gap-3 text-center">
-          <div className="rounded-xl border border-border bg-background p-3">
+      {/* Desktop / tablet (md+): circular QRs + non-clickable badge tags */}
+      <div className="mt-8 hidden gap-10 md:flex md:flex-wrap">
+        <div className="flex flex-col items-center gap-4 text-center">
+          {/* Circle diameter > QR diagonal so corner finders stay inside quiet zone */}
+          <div className="flex h-60 w-60 items-center justify-center rounded-full bg-white shadow-soft">
             <Image
               src="/badges/app-store-qr.svg"
               alt="QR code for Seren Nudge on the App Store"
@@ -80,19 +82,21 @@ export function MerchantStoreDownload({
               unoptimized
             />
           </div>
-          <p className="text-sm font-medium text-charcoal">App Store</p>
           <p className="text-xs text-muted-light">Scan on your phone</p>
-          <a
-            href={SEREN_NUDGE_APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-deep-teal underline-offset-2 hover:underline"
-          >
-            Or open App Store link
-          </a>
+          <div className="pointer-events-none select-none" aria-hidden="true">
+            <Image
+              src="/badges/app-store-badge.svg"
+              alt=""
+              width={140}
+              height={46}
+              className="h-[46px] w-auto"
+              unoptimized
+            />
+          </div>
         </div>
-        <div className="flex flex-col items-center gap-3 text-center">
-          <div className="rounded-xl border border-border bg-background p-3">
+
+        <div className="flex flex-col items-center gap-4 text-center">
+          <div className="flex h-60 w-60 items-center justify-center rounded-full bg-white shadow-soft">
             <Image
               src="/badges/play-store-qr.svg"
               alt="QR code for Seren Nudge on Google Play"
@@ -102,16 +106,17 @@ export function MerchantStoreDownload({
               unoptimized
             />
           </div>
-          <p className="text-sm font-medium text-charcoal">Google Play</p>
           <p className="text-xs text-muted-light">Scan on your phone</p>
-          <a
-            href={SEREN_NUDGE_PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-deep-teal underline-offset-2 hover:underline"
-          >
-            Or open Play Store link
-          </a>
+          <div className="pointer-events-none select-none" aria-hidden="true">
+            <Image
+              src="/badges/google-play-badge.png"
+              alt=""
+              width={156}
+              height={60}
+              className="h-[52px] w-auto"
+              unoptimized
+            />
+          </div>
         </div>
       </div>
     </section>
