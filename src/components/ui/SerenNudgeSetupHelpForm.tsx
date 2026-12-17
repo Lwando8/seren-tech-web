@@ -49,15 +49,18 @@ export function SerenNudgeSetupHelpForm() {
 
   return (
     <form action={formAction} className="relative flex flex-col gap-6" noValidate>
-      {/* Honeypot — hidden from users */}
+      {/* Autofill-safe honeypot — obscure name (not company/website; Chrome was autofilling those) */}
       <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
-        <label htmlFor="company_website">Company website</label>
+        <label htmlFor="setup_sn_hp_token">Leave blank</label>
         <input
-          id="company_website"
-          name="company_website"
+          id="setup_sn_hp_token"
+          name="sn_hp_token"
           type="text"
           tabIndex={-1}
           autoComplete="off"
+          data-lpignore="true"
+          data-1p-ignore="true"
+          data-form-type="other"
         />
       </div>
 
