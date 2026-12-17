@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { MerchantStoreDownload } from "@/components/ui/MerchantStoreDownload";
 import { SerenNudgeSetupHelpForm } from "@/components/ui/SerenNudgeSetupHelpForm";
 import { siteConfig } from "@/lib/site";
 
@@ -14,10 +14,6 @@ export const metadata: Metadata = {
       "Self-serve onboarding for merchants — download the app, sign up, and start taking online orders.",
   },
 };
-
-const APP_STORE_URL = "https://apps.apple.com/za/app/seren-nudge/id6754396777";
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.serennudj.app";
 
 const steps = [
   {
@@ -47,65 +43,22 @@ export default function SerenNudgeGetStartedPage() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-6xl section-pad">
+      <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-12 lg:pt-14">
         <header className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-deep-teal">
             Seren Nudge · Merchants
           </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
             Get started with Seren Nudge
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             Self-serve for merchants: download the app, sign up, set up your menu and QR codes, and
             start taking online orders. Customers scan your QR, order online, and get notified when
             ready.
           </p>
         </header>
 
-        <section
-          className="mt-10 rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-8"
-          aria-labelledby="download-heading"
-        >
-          <h2 id="download-heading" className="text-lg font-semibold text-charcoal">
-            Download for merchants
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-            These store links are for business owners and staff setting up Seren Nudge — not for
-            customers placing orders.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal focus-visible:ring-offset-2"
-            >
-              <Image
-                src="/badges/app-store-badge.svg"
-                alt="Download on the App Store"
-                width={156}
-                height={52}
-                className="h-[52px] w-auto"
-                unoptimized
-              />
-            </a>
-            <a
-              href={PLAY_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-teal focus-visible:ring-offset-2"
-            >
-              <Image
-                src="/badges/google-play-badge.png"
-                alt="Get it on Google Play"
-                width={180}
-                height={70}
-                className="h-[70px] w-auto"
-                unoptimized
-              />
-            </a>
-          </div>
-        </section>
+        <MerchantStoreDownload className="mt-6" />
 
         <section className="mt-10" aria-labelledby="steps-heading">
           <h2 id="steps-heading" className="text-lg font-semibold text-charcoal">

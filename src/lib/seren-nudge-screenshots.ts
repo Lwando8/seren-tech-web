@@ -7,29 +7,34 @@ export type ProductScreenshot = {
   caption: string;
 };
 
+/**
+ * Screenshots live under /images/seren-nudge (not /products/…), because
+ * next.config redirects `/products/:path*` → `/seren-nudge` and would 308
+ * any public assets under that prefix.
+ */
 export const serenNudgeScreenshots: ProductScreenshot[] = [
   {
-    src: "/products/seren-nudge/business-dashboard.png",
+    src: "/images/seren-nudge/business-dashboard.jpg",
     alt: "Seren Nudge business dashboard showing order overview and action items",
     caption: "Live business overview",
   },
   {
-    src: "/products/seren-nudge/business-orders.png",
+    src: "/images/seren-nudge/business-orders.jpg",
     alt: "Seren Nudge business orders screen showing active orders and pickup controls",
     caption: "Order queue and pickup control",
   },
   {
-    src: "/products/seren-nudge/customer-home.png",
+    src: "/images/seren-nudge/customer-home.jpg",
     alt: "Seren Nudge customer home screen with QR scan and order options",
     caption: "QR-first customer experience",
   },
   {
-    src: "/products/seren-nudge/customer-tracking.png",
+    src: "/images/seren-nudge/customer-tracking.jpg",
     alt: "Seren Nudge customer order tracking screen showing pickup status",
     caption: "Simple customer order tracking",
   },
   {
-    src: "/products/seren-nudge/customer-orders.png",
+    src: "/images/seren-nudge/customer-orders.jpg",
     alt: "Seren Nudge customer orders screen showing order history and status",
     caption: "Customer order history",
   },

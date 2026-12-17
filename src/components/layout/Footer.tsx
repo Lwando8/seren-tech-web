@@ -12,8 +12,8 @@ export function Footer() {
 
   return (
     <footer className="relative border-t border-border bg-background text-charcoal dark:bg-ink dark:text-white">
-      {/* Clear floating bottom nav; keep content readable behind it on mobile */}
-      <div className="mx-auto max-w-6xl px-5 pb-32 pt-12 sm:px-8 sm:pb-28 sm:pt-16">
+      {/* Extra bottom padding only while floating bottom nav is visible (< md) */}
+      <div className="mx-auto max-w-6xl px-5 pb-32 pt-12 sm:px-8 sm:pb-28 sm:pt-16 md:pb-16">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo size="footer" className="mb-5" />

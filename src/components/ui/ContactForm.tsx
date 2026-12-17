@@ -1,6 +1,11 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useActionState } from "react";
+import { submitContact } from "@/app/contact/actions";
+import {
+  initialContactFormState,
+  type ContactFormState,
+} from "@/app/contact/contact-form-state";
 import { siteConfig } from "@/lib/site";
 
 const interestOptions = [
@@ -10,38 +15,26 @@ const interestOptions = [
   "General enquiry",
 ] as const;
 
+const inputClassName =
+  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-charcoal placeholder:text-muted-light focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/20";
+
 export function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
+  const [state, formAction, pending] = useActionState<ContactFormState, FormData>(
+    submitContact,
+    initialContactFormState,
+  );
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-
-    const name = data.get("name") as string;
-    const company = data.get("company") as string;
-    const email = data.get("email") as string;
-    const phone = data.get("phone") as string;
-    const interest = data.get("interest") as string;
-    const message = data.get("message") as string;
-
-    const subject = encodeURIComponent(`Seren Tech enquiry from ${name}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nCompany: ${company || "—"}\nEmail: ${email}\nPhone: ${phone || "—"}\nProduct interest: ${interest || "—"}\n\nMessage:\n${message}`,
-    );
-
-    window.location.href = `mailto:${siteConfig.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-  }
-
-  if (submitted) {
+  if (state.status === "success") {
     return (
-      <div className="rounded-2xl border border-border bg-surface p-8 text-center">
+      <div className="rounded-2xl border border-border bg-surface p-8 text-center" role="status">
         <p className="text-lg font-semibold text-charcoal">Thank you for reaching out.</p>
-        <p className="mt-2 text-muted">
-          Your email client should open with your message ready to send. If it did not, please email
-          us directly at{" "}
-          <a href={`mailto:${siteConfig.email}`} className="font-medium text-coral hover:underline">
+        <p className="mt-2 text-muted">{state.message}</p>
+        <p className="mt-4 text-sm text-muted-light">
+          Prefer email? Reach us at{" "}
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="font-medium text-coral hover:underline"
+          >
             {siteConfig.email}
           </a>
           .
@@ -51,7 +44,22 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+    <form action={formAction} className="relative space-y-5" noValidate>
+      {/* Autofill-safe honeypot — obscure name, not company/website */}
+      <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
+        <label htmlFor="contact_sn_hp_token">Leave blank</label>
+        <input
+          id="contact_sn_hp_token"
+          name="sn_hp_token"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          data-lpignore="true"
+          data-1p-ignore="true"
+          data-form-type="other"
+        />
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-charcoal">
@@ -63,7 +71,7 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-charcoal placeholder:text-muted-light focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/20"
+            className={inputClassName}
             placeholder="Your name"
           />
         </div>
@@ -76,7 +84,7 @@ export function ContactForm() {
             name="company"
             type="text"
             autoComplete="organization"
-            className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-charcoal placeholder:text-muted-light focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/20"
+            className={inputClassName}
             placeholder="Organisation name"
           />
         </div>
@@ -93,7 +101,7 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-charcoal placeholder:text-muted-light focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/20"
+            className={inputClassName}
             placeholder="you@company.co.za"
           />
         </div>
@@ -106,7 +114,7 @@ export function ContactForm() {
             name="phone"
             type="tel"
             autoComplete="tel"
-            className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-charcoal placeholder:text-muted-light focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/20"
+            className={inputClassName}
             placeholder="+27 ..."
           />
         </div>
@@ -119,7 +127,7 @@ export function ContactForm() {
         <select
           id="interest"
           name="interest"
-          className="w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-charcoal focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/20"
+          className={inputClassName}
           defaultValue=""
         >
           <option value="" disabled>
@@ -142,16 +150,26 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
-          className="w-full resize-y rounded-xl border border-border bg-surface px-4 py-3 text-sm text-charcoal placeholder:text-muted-light focus:border-coral focus:outline-none focus:ring-2 focus:ring-coral/20"
+          className={`${inputClassName} resize-y`}
           placeholder="Tell us what you're building, managing, or trying to improve."
         />
       </div>
 
+      {state.status === "error" && (
+        <p
+          className="rounded-xl border border-coral/30 bg-coral/10 px-4 py-3 text-sm leading-relaxed text-charcoal"
+          role="alert"
+        >
+          {state.message}
+        </p>
+      )}
+
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center rounded-full bg-coral px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-coral-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 sm:w-auto"
+        disabled={pending}
+        className="inline-flex w-full items-center justify-center rounded-full bg-coral px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-coral-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
       >
-        Send message
+        {pending ? "Sending…" : "Send message"}
       </button>
     </form>
   );
