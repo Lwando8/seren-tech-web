@@ -43,22 +43,22 @@ export default function SerenNudgeGetStartedPage() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-6xl section-pad">
+      <div className="relative mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pb-20 sm:pt-12 lg:pt-14">
         <header className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-deep-teal">
             Seren Nudge · Merchants
           </p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
+          <h1 className="mt-2 text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl lg:text-[2.5rem] lg:leading-tight">
             Get started with Seren Nudge
           </h1>
-          <p className="mt-4 text-lg leading-relaxed text-muted">
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             Self-serve for merchants: download the app, sign up, set up your menu and QR codes, and
             start taking online orders. Customers scan your QR, order online, and get notified when
             ready.
           </p>
         </header>
 
-        <MerchantStoreDownload className="mt-10" />
+        <MerchantStoreDownload className="mt-6" />
 
         <section className="mt-10" aria-labelledby="steps-heading">
           <h2 id="steps-heading" className="text-lg font-semibold text-charcoal">
