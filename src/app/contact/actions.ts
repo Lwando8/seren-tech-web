@@ -2,11 +2,12 @@
 
 import {
   cleanFormValue,
-  isHoneypotTripped,
   isValidEmail,
   sendTransactionalEmail,
+  warnIfHoneypotPresent,
 } from "@/lib/resend-mail";
-import type { ContactFormState } from "./contact-form-state";
+import type { ContactFormState, ContactFormValues } from "./contact-form-state";
+import { emptyContactFormValues } from "./contact-form-state";
 
 const MAX_LEN = {
   name: 120,
@@ -17,67 +18,80 @@ const MAX_LEN = {
   message: 2000,
 } as const;
 
+function readValues(formData: FormData): ContactFormValues {
+  return {
+    name: cleanFormValue(formData.get("name"), MAX_LEN.name),
+    company: cleanFormValue(formData.get("company"), MAX_LEN.company),
+    email: cleanFormValue(formData.get("email"), MAX_LEN.email),
+    phone: cleanFormValue(formData.get("phone"), MAX_LEN.phone),
+    interest: cleanFormValue(formData.get("interest"), MAX_LEN.interest),
+    message: cleanFormValue(formData.get("message"), MAX_LEN.message),
+  };
+}
+
+function errorState(
+  values: ContactFormValues,
+  fieldErrors: ContactFormState["fieldErrors"],
+  message: string,
+): ContactFormState {
+  return {
+    status: "error",
+    message,
+    fieldErrors,
+    values,
+  };
+}
+
 export async function submitContact(
   _prevState: ContactFormState,
   formData: FormData,
 ): Promise<ContactFormState> {
-  if (isHoneypotTripped(formData)) {
-    return {
-      status: "success",
-      message: "Thanks — we've received your message and will follow up shortly.",
-    };
+  // Never silently drop — only warn if a legacy honeypot field is somehow present.
+  warnIfHoneypotPresent(formData);
+
+  const values = readValues(formData);
+  const fieldErrors: ContactFormState["fieldErrors"] = {};
+
+  if (!values.name) fieldErrors.name = "Name is required.";
+  if (!values.email) {
+    fieldErrors.email = "Email is required.";
+  } else if (!isValidEmail(values.email)) {
+    fieldErrors.email = "Please enter a valid email address.";
+  }
+  if (!values.message) fieldErrors.message = "Message is required.";
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return errorState(values, fieldErrors, "Please fix the highlighted fields and try again.");
   }
 
-  const name = cleanFormValue(formData.get("name"), MAX_LEN.name);
-  const company = cleanFormValue(formData.get("company"), MAX_LEN.company);
-  const email = cleanFormValue(formData.get("email"), MAX_LEN.email);
-  const phone = cleanFormValue(formData.get("phone"), MAX_LEN.phone);
-  const interest = cleanFormValue(formData.get("interest"), MAX_LEN.interest);
-  const message = cleanFormValue(formData.get("message"), MAX_LEN.message);
-
-  if (!name || !email || !message) {
-    return {
-      status: "error",
-      message: "Please fill in all required fields.",
-    };
-  }
-
-  if (!isValidEmail(email)) {
-    return {
-      status: "error",
-      message: "Please enter a valid email address.",
-    };
-  }
-
-  const subject = `Seren Tech enquiry from ${name}`;
+  const subject = `Seren Tech enquiry from ${values.name}`;
   const text = [
     "Seren Tech contact form",
     "",
-    `Name: ${name}`,
-    `Company: ${company || "—"}`,
-    `Email: ${email}`,
-    `Phone: ${phone || "—"}`,
-    `Interest: ${interest || "—"}`,
+    `Name: ${values.name}`,
+    `Company: ${values.company || "—"}`,
+    `Email: ${values.email}`,
+    `Phone: ${values.phone || "—"}`,
+    `Interest: ${values.interest || "—"}`,
     "",
     "Message:",
-    message,
+    values.message,
   ].join("\n");
 
   const result = await sendTransactionalEmail({
     subject,
     text,
-    replyTo: email,
+    replyTo: values.email,
   });
 
   if (!result.ok) {
-    return {
-      status: "error",
-      message: result.message,
-    };
+    return errorState(values, {}, result.message);
   }
 
   return {
     status: "success",
     message: "Thanks — we've received your message and will follow up shortly.",
+    fieldErrors: {},
+    values: emptyContactFormValues,
   };
 }

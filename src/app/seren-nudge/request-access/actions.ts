@@ -2,11 +2,12 @@
 
 import {
   cleanFormValue,
-  isHoneypotTripped,
   isValidEmail,
   sendTransactionalEmail,
+  warnIfHoneypotPresent,
 } from "@/lib/resend-mail";
-import type { SetupHelpFormState } from "./setup-help-state";
+import type { SetupHelpFormState, SetupHelpValues } from "./setup-help-state";
+import { emptySetupHelpValues } from "./setup-help-state";
 
 const MAX_LEN = {
   name: 120,
@@ -18,71 +19,85 @@ const MAX_LEN = {
   message: 2000,
 } as const;
 
+function readValues(formData: FormData): SetupHelpValues {
+  return {
+    name: cleanFormValue(formData.get("name"), MAX_LEN.name),
+    businessName: cleanFormValue(formData.get("businessName"), MAX_LEN.businessName),
+    businessType: cleanFormValue(formData.get("businessType"), MAX_LEN.businessType),
+    city: cleanFormValue(formData.get("city"), MAX_LEN.city),
+    email: cleanFormValue(formData.get("email"), MAX_LEN.email),
+    phone: cleanFormValue(formData.get("phone"), MAX_LEN.phone),
+    message: cleanFormValue(formData.get("message"), MAX_LEN.message),
+  };
+}
+
+function errorState(
+  values: SetupHelpValues,
+  fieldErrors: SetupHelpFormState["fieldErrors"],
+  message: string,
+): SetupHelpFormState {
+  return {
+    status: "error",
+    message,
+    fieldErrors,
+    values,
+  };
+}
+
 export async function submitSetupHelp(
   _prevState: SetupHelpFormState,
   formData: FormData,
 ): Promise<SetupHelpFormState> {
-  // Autofill-safe honeypot — obscure field name (not company/website/url).
-  // Only silent-success for actual bot fills; Chrome must not autofill this.
-  if (isHoneypotTripped(formData)) {
-    return {
-      status: "success",
-      message: "Thanks — we've received your message and will follow up shortly.",
-    };
+  // Never silently drop — only warn if a legacy honeypot field is somehow present.
+  warnIfHoneypotPresent(formData);
+
+  const values = readValues(formData);
+  const fieldErrors: SetupHelpFormState["fieldErrors"] = {};
+
+  if (!values.name) fieldErrors.name = "Name is required.";
+  if (!values.businessName) fieldErrors.businessName = "Business name is required.";
+  if (!values.businessType) fieldErrors.businessType = "Business type is required.";
+  if (!values.city) fieldErrors.city = "City is required.";
+  if (!values.email) {
+    fieldErrors.email = "Email is required.";
+  } else if (!isValidEmail(values.email)) {
+    fieldErrors.email = "Please enter a valid email address.";
+  }
+  if (!values.message) fieldErrors.message = "Please tell us how we can help.";
+
+  if (Object.keys(fieldErrors).length > 0) {
+    return errorState(values, fieldErrors, "Please fix the highlighted fields and try again.");
   }
 
-  const name = cleanFormValue(formData.get("name"), MAX_LEN.name);
-  const businessName = cleanFormValue(formData.get("businessName"), MAX_LEN.businessName);
-  const businessType = cleanFormValue(formData.get("businessType"), MAX_LEN.businessType);
-  const city = cleanFormValue(formData.get("city"), MAX_LEN.city);
-  const email = cleanFormValue(formData.get("email"), MAX_LEN.email);
-  const phone = cleanFormValue(formData.get("phone"), MAX_LEN.phone);
-  const message = cleanFormValue(formData.get("message"), MAX_LEN.message);
-
-  if (!name || !businessName || !businessType || !city || !email || !message) {
-    return {
-      status: "error",
-      message: "Please fill in all required fields.",
-    };
-  }
-
-  if (!isValidEmail(email)) {
-    return {
-      status: "error",
-      message: "Please enter a valid email address.",
-    };
-  }
-
-  const subject = `Seren Nudge setup help — ${businessName}`;
+  const subject = `Seren Nudge setup help — ${values.businessName}`;
   const text = [
     "Seren Nudge setup help request",
     "",
-    `Name: ${name}`,
-    `Business name: ${businessName}`,
-    `Business type: ${businessType}`,
-    `City: ${city}`,
-    `Email: ${email}`,
-    `Phone: ${phone || "—"}`,
+    `Name: ${values.name}`,
+    `Business name: ${values.businessName}`,
+    `Business type: ${values.businessType}`,
+    `City: ${values.city}`,
+    `Email: ${values.email}`,
+    `Phone: ${values.phone || "—"}`,
     "",
     "Message:",
-    message,
+    values.message,
   ].join("\n");
 
   const result = await sendTransactionalEmail({
     subject,
     text,
-    replyTo: email,
+    replyTo: values.email,
   });
 
   if (!result.ok) {
-    return {
-      status: "error",
-      message: result.message,
-    };
+    return errorState(values, {}, result.message);
   }
 
   return {
     status: "success",
     message: "Thanks — we've received your message and will follow up shortly.",
+    fieldErrors: {},
+    values: emptySetupHelpValues,
   };
 }
