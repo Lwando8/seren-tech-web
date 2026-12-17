@@ -2,16 +2,7 @@
 
 import { Resend } from "resend";
 import { siteConfig } from "@/lib/site";
-
-export type SetupHelpFormState = {
-  status: "idle" | "success" | "error";
-  message: string;
-};
-
-export const initialSetupHelpState: SetupHelpFormState = {
-  status: "idle",
-  message: "",
-};
+import type { SetupHelpFormState } from "./setup-help-state";
 
 const MAX_LEN = {
   name: 120,
