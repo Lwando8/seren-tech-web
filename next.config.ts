@@ -1,7 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      {
+        source: "/products",
+        destination: "/seren-nudge",
+        permanent: true,
+      },
+      {
+        source: "/products/:path*",
+        destination: "/seren-nudge",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

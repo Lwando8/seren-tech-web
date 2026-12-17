@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { siteConfig } from "@/lib/site";
 
 const interestOptions = [
-  "Seren Nudge testing",
+  "Seren Nudge",
   "Business enquiry",
   "Partnership enquiry",
   "General enquiry",

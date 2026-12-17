@@ -14,15 +14,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: `Seren Nudge | ${siteConfig.name}`,
     description:
-      "Queue, order, and pickup communication made simpler. Now in controlled testing.",
+      "Customers scan a merchant QR code, order online, and get notified when ready.",
   },
 };
 
 const explanationPanels = [
   {
-    title: "Customer flow",
+    title: "Online ordering",
     description:
-      "Customers can scan, track, or receive updates through supported channels.",
+      "Customers scan the merchant QR, browse the menu, and place orders online.",
   },
   {
     title: "Business control",
@@ -38,8 +38,9 @@ const explanationPanels = [
 
 const features = [
   {
-    title: "QR-based customer access",
-    description: "Customers scan a QR code to view menus, place orders, or check order status.",
+    title: "QR online ordering",
+    description:
+      "Customers scan a merchant QR code to view the menu and place orders online.",
   },
   {
     title: "Order tracking",
@@ -47,7 +48,7 @@ const features = [
   },
   {
     title: "Ready-for-pickup alerts",
-    description: "Automatic notifications tell customers the moment their order is ready.",
+    description: "Notifications tell customers when their order is ready for collection.",
   },
   {
     title: "Business order dashboard",
@@ -55,11 +56,11 @@ const features = [
   },
   {
     title: "Pickup and collection support",
-    description: "Secure collection flows help match the right order to the right customer.",
+    description: "Collection flows help match the right order to the right customer.",
   },
   {
-    title: "WhatsApp-assisted ordering and updates",
-    description: "Customers can order and receive updates through familiar WhatsApp flows.",
+    title: "Status updates",
+    description: "Keep customers informed as orders move through preparation to ready.",
   },
 ];
 
@@ -73,10 +74,10 @@ export default function SerenNudgePage() {
   return (
     <>
       <Hero
-        eyebrow="Now testing"
-        title="Queue, order, and pickup communication made simpler."
-        description="Seren Nudge helps teams manage customer orders, QR flows, ready alerts, and pickup communication from one simple operational layer."
-        primaryCta={{ href: "/seren-nudge/request-access", label: "Request access" }}
+        eyebrow="Seren Nudge"
+        title="Online ordering through your merchant QR."
+        description="Customers scan your QR, order online, and get notified when ready — while your team manages the queue from one simple operational layer."
+        primaryCta={{ href: "/seren-nudge/request-access", label: "Get started" }}
         secondaryCta={{ href: "/contact", label: "Contact Seren Tech" }}
         visual={
           heroShot ? (
@@ -181,9 +182,9 @@ export default function SerenNudgePage() {
       )}
 
       <CTASection
-        title="Interested in testing Seren Nudge?"
-        description="We're working with a small group of organisations during testing. Tell us about your environment and we'll be in touch."
-        primaryLabel="Request access"
+        title="Ready to get started with Seren Nudge?"
+        description="Download the merchant app, sign up yourself, and start taking online orders. Need a hand? Use the setup help form."
+        primaryLabel="Get started"
         primaryHref="/seren-nudge/request-access"
       />
     </>

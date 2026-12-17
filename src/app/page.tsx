@@ -32,7 +32,7 @@ export default function HomePage() {
         title="Practical technology for operations that need clarity."
         description="Seren Tech builds digital systems that help teams manage requests, communication, customer flow, and everyday operational work with more confidence."
         primaryCta={{ href: "/seren-nudge", label: "View Seren Nudge" }}
-        secondaryCta={{ href: "/seren-nudge/request-access", label: "Request access" }}
+        secondaryCta={{ href: "/seren-nudge/request-access", label: "Get started" }}
         visual={
           heroShot ? (
             <div className="relative mx-auto max-w-[280px] sm:max-w-[300px] lg:ml-auto lg:mr-4">
@@ -53,13 +53,13 @@ export default function HomePage() {
 
       <section
         className="mx-auto max-w-6xl section-pad"
-        aria-labelledby="now-testing-heading"
+        aria-labelledby="product-heading"
       >
         <SectionHeader
-          id="now-testing-heading"
-          eyebrow="Now testing"
+          id="product-heading"
+          eyebrow="Current product"
           title="Seren Nudge"
-          description="Queue, order, QR, pickup, and ready-alert workflows for customer-facing operations."
+          description="Online ordering via merchant QR — customers order online and get notified when ready."
         />
 
         <div className="mt-12 overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-soft lg:rounded-[2rem]">
@@ -72,8 +72,8 @@ export default function HomePage() {
                 Queue, order, and pickup communication made simpler.
               </h3>
               <p className="mt-4 max-w-xl leading-relaxed text-muted">
-                Seren Nudge helps teams manage requests, QR flows, ready alerts, and pickup
-                communication from one simple operational layer.
+                Customers scan a merchant QR code, order online, and get notified when their order
+                is ready — while teams manage the queue from one simple operational layer.
               </p>
 
               <ul className="mt-8 flex flex-wrap gap-2">
@@ -164,8 +164,8 @@ export default function HomePage() {
 
       <CTASection
         title="Ready to explore Seren Nudge?"
-        description="Request controlled testing access, or tell us about the operational workflows you're trying to improve."
-        primaryLabel="Request access"
+        description="Download the merchant app and get started, or tell us about the operational workflows you're trying to improve."
+        primaryLabel="Get started"
         primaryHref="/seren-nudge/request-access"
       />
     </>
