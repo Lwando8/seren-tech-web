@@ -73,11 +73,14 @@ export function isValidEmail(email: string): boolean {
 }
 
 /**
- * Autofill-safe honeypot check.
- * Field must NOT use names/labels Chrome maps to company/website/url autofill.
- * Real bots that fill every input still trip this; silent success is intentional for bots only.
+ * Soft spam signal only — never silently drop or fake-success a submission.
+ * Hidden autofill traps previously discarded real merchants; we only log now.
  */
-export function isHoneypotTripped(formData: FormData, fieldName = "sn_hp_token"): boolean {
+export function warnIfHoneypotPresent(formData: FormData, fieldName = "sn_hp_token"): void {
   const value = cleanFormValue(formData.get(fieldName), 200);
-  return value.length > 0;
+  if (value.length > 0) {
+    console.warn(
+      `[form] Unexpected honeypot field "${fieldName}" was filled; submission still processed.`,
+    );
+  }
 }
