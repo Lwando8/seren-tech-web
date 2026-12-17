@@ -1,11 +1,11 @@
 "use client";
 
 import { useActionState } from "react";
+import { submitSetupHelp } from "@/app/seren-nudge/request-access/actions";
 import {
   initialSetupHelpState,
-  submitSetupHelp,
   type SetupHelpFormState,
-} from "@/app/seren-nudge/request-access/actions";
+} from "@/app/seren-nudge/request-access/setup-help-state";
 import { siteConfig } from "@/lib/site";
 
 const businessTypeOptions = [
