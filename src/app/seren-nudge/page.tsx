@@ -167,8 +167,8 @@ export default function SerenNudgePage() {
               See Seren Nudge in action
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">
-              From customer QR flows to business order control, Seren Nudge keeps the pickup
-              journey simple and visible.
+              Customers scan the merchant QR to order online. The merchant app keeps the
+              queue, preparation, and pickup journey simple and visible.
             </p>
           </header>
 

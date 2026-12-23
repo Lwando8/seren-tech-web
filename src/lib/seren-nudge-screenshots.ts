@@ -11,32 +11,36 @@ export type ProductScreenshot = {
  * Screenshots live under /images/seren-nudge (not /products/…), because
  * next.config redirects `/products/:path*` → `/seren-nudge` and would 308
  * any public assets under that prefix.
+ *
+ * Captured from the current merchant app and customer QR web flows
+ * (staging demo data). Customers order on the web after scanning a
+ * merchant QR; only merchants use the Seren Nudge app.
  */
 export const serenNudgeScreenshots: ProductScreenshot[] = [
   {
-    src: "/images/seren-nudge/business-dashboard.jpg",
-    alt: "Seren Nudge business dashboard showing order overview and action items",
+    src: "/images/seren-nudge/business-dashboard.png",
+    alt: "Seren Nudge merchant dashboard showing live order counts",
     caption: "Live business overview",
   },
   {
-    src: "/images/seren-nudge/business-orders.jpg",
-    alt: "Seren Nudge business orders screen showing active orders and pickup controls",
+    src: "/images/seren-nudge/business-prep.png",
+    alt: "Seren Nudge preparation queue showing orders being prepared",
     caption: "Order queue and pickup control",
   },
   {
-    src: "/images/seren-nudge/customer-home.jpg",
-    alt: "Seren Nudge customer home screen with QR scan and order options",
-    caption: "QR-first customer experience",
+    src: "/images/seren-nudge/business-qr.png",
+    alt: "Seren Nudge merchant business QR that customers scan to order online",
+    caption: "Merchant QR for online ordering",
   },
   {
-    src: "/images/seren-nudge/customer-tracking.jpg",
-    alt: "Seren Nudge customer order tracking screen showing pickup status",
+    src: "/images/seren-nudge/customer-menu.png",
+    alt: "Customer web menu after scanning the merchant QR",
+    caption: "Customers order online from the QR menu",
+  },
+  {
+    src: "/images/seren-nudge/customer-tracking.png",
+    alt: "Customer order tracking page showing an order received and waiting for collection updates",
     caption: "Simple customer order tracking",
-  },
-  {
-    src: "/images/seren-nudge/customer-orders.jpg",
-    alt: "Seren Nudge customer orders screen showing order history and status",
-    caption: "Customer order history",
   },
 ];
 

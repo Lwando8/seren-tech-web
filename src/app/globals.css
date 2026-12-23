@@ -205,6 +205,71 @@ body {
   }
 }
 
+/* Phone mockups: nested radii so the screen clip matches the bezel. */
+.phone-device {
+  --phone-radius: 2.15rem;
+  --phone-pad: 0.48rem;
+  width: 100%;
+}
+
+.phone-device-bezel {
+  position: relative;
+  border-radius: var(--phone-radius);
+  padding: var(--phone-pad);
+  background:
+    linear-gradient(160deg, #3a3a3a 0%, #1a1a1a 42%, #0e0e0e 100%);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.phone-device-screen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 390 / 844;
+  border-radius: calc(var(--phone-radius) - var(--phone-pad));
+  background: #0b0b0b;
+  isolation: isolate;
+}
+
+.phone-device-button {
+  position: absolute;
+  width: 0.18rem;
+  border-radius: 999px;
+  background: #2a2a2a;
+}
+
+.phone-device-button-silent {
+  left: -0.12rem;
+  top: 18%;
+  height: 1.15rem;
+}
+
+.phone-device-button-vol-up {
+  left: -0.12rem;
+  top: 26%;
+  height: 1.7rem;
+}
+
+.phone-device-button-vol-down {
+  left: -0.12rem;
+  top: 36%;
+  height: 1.7rem;
+}
+
+.phone-device-button-power {
+  right: -0.12rem;
+  top: 28%;
+  height: 2.4rem;
+}
+
+@media (min-width: 640px) {
+  .phone-device {
+    --phone-radius: 2.35rem;
+    --phone-pad: 0.52rem;
+  }
+}
+
 @layer utilities {
   .shadow-soft {
     box-shadow: var(--shadow-soft);

@@ -19,7 +19,7 @@ export default function HomePage() {
     screenshots[0];
   const previewShots = screenshots
     .filter((s) =>
-      ["business-dashboard", "customer-tracking", "business-orders"].some((key) =>
+      ["business-dashboard", "business-qr", "customer-tracking"].some((key) =>
         s.src.includes(key),
       ),
     )
