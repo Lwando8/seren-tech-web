@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useRef } from "react";
+import { PhoneDevice } from "@/components/ui/PhoneDevice";
 import type { ProductScreenshot } from "@/lib/seren-nudge-screenshots";
 
 type ProductScreenshotCarouselProps = {
@@ -82,18 +82,12 @@ export function ProductScreenshotCarousel({
             data-carousel-card
             className="w-[78vw] shrink-0 snap-center sm:w-[360px] lg:w-[340px]"
           >
-            <div className="overflow-hidden rounded-[1.75rem] border border-border bg-surface p-2 shadow-soft sm:rounded-[2rem] sm:p-2.5">
-              <div className="relative aspect-[9/19] overflow-hidden rounded-[1.25rem] bg-background sm:rounded-[1.5rem]">
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  fill
-                  sizes="(min-width: 1024px) 340px, (min-width: 640px) 360px, 78vw"
-                  className="object-contain object-top"
-                  priority={index === 0}
-                />
-              </div>
-            </div>
+            <PhoneDevice
+              src={shot.src}
+              alt={shot.alt}
+              sizes="(min-width: 1024px) 340px, (min-width: 640px) 360px, 78vw"
+              priority={index === 0}
+            />
             <figcaption className="mt-3 text-center text-sm font-medium text-muted sm:text-left">
               {shot.caption}
             </figcaption>
